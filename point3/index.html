@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Станция 3 · Карнегия</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+<script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+</head>
+<body style="margin:0; overflow:hidden;">
+
+<div id="hud">
+  <div id="progress-badge">⭐ <span id="done-count">0</span> / 7</div>
+  <div id="point-badge">Станция 3 · Карнегия</div>
+</div>
+
+<div id="hint">🎯 Найди маркер Hiro и наведи камеру</div>
+
+<div id="ui">
+
+  <div id="fact-panel" class="panel">
+    <div class="panel-title">Интересный факт</div>
+    <h2>Ночной цветок 🦇</h2>
+    <p>Карнегия — один из самых больших кактусов в мире. Его цветки раскрываются только ночью и живут всего один день. Опыляют их летучие мыши! В природе этот кактус может дожить до 150–200 лет.</p>
+    <button class="btn btn-primary" onclick="showQuiz()">Ответить на вопрос ➡️</button>
+  </div>
+
+  <div id="quiz-panel" class="panel">
+    <div class="panel-title">Вопрос</div>
+    <h2>Почему карнегия цветёт ночью?</h2>
+    <button class="btn btn-answer" onclick="checkAnswer(this, 1)">🦇 Чтобы привлечь летучих мышей-опылителей</button>
+    <button class="btn btn-answer" onclick="checkAnswer(this, 2)">☀️ Потому что днём слишком жарко для цветка</button>
+    <button class="btn btn-answer" onclick="checkAnswer(this, 3)">🙈 Чтобы прятаться от людей</button>
+    <button class="btn btn-answer" onclick="checkAnswer(this, 4)">🌙 Потому что ему нравится темнота</button>
+    <div id="result-msg"></div>
+  </div>
+
+  <div id="stamp-panel" class="panel">
+    <div class="dots" id="dots"></div>
+    <div class="stamp-wrap">
+      <div class="stamp-circle">🌵</div>
+      <h2>Штамп получен!</h2>
+      <p>Тайна ночного кактуса разгадана! Ищи следующую карточку Hiro 🎯</p>
+    </div>
+    <button class="btn btn-primary mt16" onclick="goNext()">Дальше ➡️</button>
+  </div>
+
+</div>
+
+<a-scene
+  embedded
+  arjs="sourceType: webcam; debugUIEnabled: false; trackingMethod: best;"
+  vr-mode-ui="enabled: false"
+  renderer="logarithmicDepthBuffer: true; antialias: false;"
+>
+  <a-assets>
+    <video id="plant-video"
+      src="../videos/plant3.mp4"
+      preload="auto"
+      playsinline
+      webkit-playsinline
+      muted
+      loop="false"
+      crossorigin="anonymous">
+    </video>
+  </a-assets>
+
+  <a-marker
+    id="ar-marker"
+    preset="hiro"
+    smooth="true"
+    smoothCount="10"
+    smoothTolerance="0.01"
+    smoothThreshold="5"
+  >
+    <a-video
+      src="#plant-video"
+      width="1.6"
+      height="0.9"
+      position="0 0.05 0"
+      rotation="-90 0 0"
+    ></a-video>
+  </a-marker>
+
+  <a-entity camera></a-entity>
+</a-scene>
+
+<script src="../quest.js"></script>
+<script>
+  initPoint({
+    pointId:     3,
+    correctAns:  1,
+    nextUrl:     '../point4/',
+    correctText: '✅ Отлично! Ночные цветки привлекают летучих мышей, которые и опыляют кактус. Природа всё продумала!',
+    wrongText:   '❌ Не совсем. Карнегия цветёт ночью, чтобы привлечь летучих мышей — именно они опыляют этот кактус!',
+  });
+</script>
+</body>
+</html>
